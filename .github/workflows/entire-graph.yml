@@ -11,6 +11,10 @@ permissions:
 env:
   ENTIRE_VERSION: v0.11.4
   ENTIRE_NO_AUTO_UPDATE: '1'
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   graph:
     runs-on: ubuntu-latest
